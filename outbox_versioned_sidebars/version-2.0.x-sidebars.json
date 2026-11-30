@@ -74,6 +74,7 @@
           "collapsed": true,
           "items": [
             "reference/performance-tuning",
+            "reference/postgresql-benchmark",
             "reference/serialization"
           ]
         },

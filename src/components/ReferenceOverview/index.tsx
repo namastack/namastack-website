@@ -85,10 +85,11 @@ const outboxReferenceGroups: ReferenceGroup[] = [
   },
   {
     title: 'Advanced',
-    description: 'Performance tuning and payload serialization.',
+    description: 'Performance tuning, benchmark results, and payload serialization.',
     icon: IconRollercoasterFilled,
     items: [
       {title: 'Performance Tuning', link: 'performance-tuning/', sinceVersion: '1.7.x'},
+      {title: 'PostgreSQL Benchmark', link: 'postgresql-benchmark/', sinceVersion: '2.0.x'},
       {title: 'Serialization', link: 'serialization/'},
     ],
   },

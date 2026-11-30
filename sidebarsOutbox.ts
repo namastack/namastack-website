@@ -58,7 +58,11 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           label: 'Advanced',
           collapsed: true,
-          items: ['reference/performance-tuning', 'reference/serialization'],
+          items: [
+            'reference/performance-tuning',
+            'reference/postgresql-benchmark',
+            'reference/serialization',
+          ],
         },
         'reference/configuration',
       ],
