@@ -8,7 +8,7 @@ business writes must use the same transaction resource and matching manager.
 | Situation                                          | Result                                                               |
 |----------------------------------------------------|----------------------------------------------------------------------|
 | New identity, successful action and commit         | `Executed` with the newly computed value                             |
-| Marker already exists                              | `Duplicate`; the action is skipped                                   |
+| Marker already exists                              | `Duplicate`, or `Mismatch` if comparable fingerprints differ. The action is skipped. |
 | Action throws                                      | Transaction rolls back and the original failure propagates           |
 | A transaction is already active at the entry point | Rejected before reservation or business work                         |
 | Commit result is uncertain                         | Failure propagates; Once does not delete a possibly committed marker |
@@ -32,8 +32,8 @@ handled. Programmatic callbacks return the business value directly; actions with
 `executeWithoutResult`. Annotated methods returning `IdempotencyResult<T>` must return a non-null `Executed` wrapper.
 
 A database conflict, timeout or deadlock is a technical failure, not proof that an operation is a confirmed duplicate.
-JDBC contenders can wait for database locks; MongoDB can report a write conflict that the caller must retry. Only Once's
-returned duplicate outcome confirms a skip.
+JDBC contenders can wait for database locks. MongoDB can report a write conflict that the caller must retry.
+`Duplicate` and `Mismatch` confirm that Once skipped the action.
 
 ## The guarantee has a local boundary
 
