@@ -57,8 +57,8 @@ public IdempotencyResult<Order> handle(OrderCommand command) {
 
 Methods return `void` / Kotlin `Unit` or parameterized `IdempotencyResult<T>`. A result-returning method constructs
 `IdempotencyResult.executed(value)` explicitly. `Executed(null)` is valid. A null wrapper or an application-supplied
-`Duplicate` or `Mismatch` causes an `IllegalStateException` and rollback. Once supplies `Duplicate` or `Mismatch`
-when the method is skipped. Void methods return normally in both cases.
+`Duplicate` or `Mismatch` causes an `IllegalStateException` and rollback. Once supplies `Duplicate` when a
+result-returning method is skipped. Void methods return normally.
 
 Named SpEL parameters require Java parameter metadata (`-parameters`); positional `#p0` also works. Kotlin beans must be
 open, normally through the Kotlin Spring plugin. Self-invocation bypasses the proxy.
@@ -87,20 +87,8 @@ business work.
 
 ## Request fingerprinting
 
-Mark one argument with `@IdempotencyFingerprint` to detect reuse of a key with changed content. The provider chooses
-which fields define equality and computes a stable string. The key still comes from `@IdempotencyKey` or SpEL.
-
-```kotlin
-@Idempotent(scope = "order.create", key = "#command.requestId")
-fun handle(@IdempotencyFingerprint command: OrderCommand): IdempotencyResult<Order> =
-    IdempotencyResult.executed(useCase.create(command))
-```
-
-Register an `IdempotencyFingerprintProvider<OrderCommand>` with `@Component` or `@Bean`. By default, Spring selects
-the bean by the declared argument type and honors `@Primary`. Use `@IdempotencyFingerprint(providerBean = "orderFingerprint")`
-to select a specific bean by name. If the key already exists and the fingerprints differ at the same provider version,
-Once returns `Mismatch`.
-See the [programmatic API](programmatic.md) for outcome handling.
+Annotated methods identify requests by scope and key. To detect reuse of a key with changed content, supply a
+request fingerprint through the [programmatic API](programmatic.md#request-fingerprinting).
 
 ## Validation and proxy boundaries
 

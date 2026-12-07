@@ -14,7 +14,7 @@ action completes.
 
 ```kotlin
 val request = IdempotencyRequest.of("order.create", command.requestId)
-    .withFingerprint(fingerprintProvider.fingerprint(command), fingerprintProvider.version())
+    .withFingerprint(command, fingerprintProvider)
 val result = once.execute(request) {
     useCase.create(command)
 }
@@ -31,7 +31,7 @@ val reply = result.fold(
 
 ```java
 IdempotencyRequest request = IdempotencyRequest.of("order.create", command.requestId())
-    .withFingerprint(fingerprintProvider.fingerprint(command), fingerprintProvider.version());
+    .withFingerprint(command, fingerprintProvider);
 IdempotencyResult<Order> result = once.execute(request, () -> useCase.create(command));
 
 OrderReply reply = result.fold(
@@ -46,11 +46,6 @@ OrderReply reply = result.fold(
 
 `Executed<T>` carries the value computed by this invocation. Both `Duplicate<T>` and `Mismatch<T>` skip the action
 and carry the identity context of the current attempt.
-
-The example supplies a fingerprint computed by an application provider. Fingerprinting is opt-in. The application can
-also compute the value and pass it directly to `withFingerprint(value, version)`. If an existing key has a different
-fingerprint at the same provider version, Once returns `Mismatch`. Equal fingerprints and unavailable comparisons
-produce `Duplicate`. Bump the provider version when the inputs or computation change.
 
 For an action without a business value:
 
@@ -95,6 +90,16 @@ and `Mismatch` individually.
 
 Call this API outside an existing transaction. Successful return follows transaction completion. The [same
 local-resource boundary](../concepts/transactions.md) applies to both APIs.
+
+## Request fingerprinting
+
+Fingerprinting is opt-in. Pass the command and an application-provided `IdempotencyFingerprintProvider<OrderCommand>`,
+as in the examples above, or supply an application-computed value with `withFingerprint(value, version)`.
+Once stores the version and a SHA-256 hash of the value. The version defaults to `1`. Bump it when the fields
+or computation change.
+
+When the same scope and key already exist, different fingerprints at the same version yield `Mismatch`.
+Equal fingerprints, missing fingerprints, and different versions yield `Duplicate`.
 
 ## Duplicate context
 
