@@ -17,14 +17,12 @@
   letter-spacing: 0.12em;
 }
 .hero h1 {
-  font-size: clamp(3.6rem, 5vw, 5rem);
+  font-size: clamp(2.5rem, 8cqi, 5rem);
   font-weight: 600;
   letter-spacing: -0.065em;
   line-height: 1.03;
   margin: 1rem 0 0.8rem;
-}
-.dot {
-  color: var(--ns-accent);
+  overflow-wrap: anywhere;
 }
 .tagline {
   font-size: 1.4rem;
@@ -151,9 +149,6 @@
   .hero {
     grid-template-columns: minmax(0, 1fr) 150px;
     gap: 1rem;
-  }
-  .hero h1 {
-    font-size: 3.5rem;
   }
   .tagline {
     font-size: 1.15rem;

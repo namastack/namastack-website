@@ -94,6 +94,8 @@ export default function ProductOverview({product}: {product: Product}) {
   return (
     <div className={styles.overview}>
       <Head>
+        <title>{metadata.title}</title>
+        <meta property="og:title" content={metadata.title} />
         <meta
           property="og:image"
           content={
@@ -105,11 +107,8 @@ export default function ProductOverview({product}: {product: Product}) {
       </Head>
       <header className={styles.hero}>
         <div>
-          <span className={styles.eyebrow}>Namastack · Spring Boot</span>
-          <Heading as="h1">
-            {info.name}
-            <span className={styles.dot}>.</span>
-          </Heading>
+          <span className={styles.eyebrow}>Spring Boot</span>
+          <Heading as="h1">{metadata.title}</Heading>
           <p className={styles.tagline}>{info.tagline}</p>
           <p className={styles.description}>{info.description}</p>
           <div className={styles.actions}>
