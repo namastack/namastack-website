@@ -76,6 +76,9 @@ dedicated reservation/cleanup integration tests in the Once repository, alongsid
 The JDBC starter creates `once_marker` and its expiry index automatically at startup for all supported
 databases. Existing tables are preserved; initialization does not migrate them.
 
+Before upgrading an existing marker table to 0.2.0, add the nullable `request_fingerprint` column using your
+database's bundled schema as a reference. Once uses the column for every marker insert.
+
 Automatic schema initialization and the `table-prefix` setting are part of
 the upcoming Once release. For released behavior, select the `0.1.x` documentation in the version menu.
 

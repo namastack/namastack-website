@@ -55,14 +55,10 @@ public IdempotencyResult<Order> handle(OrderCommand command) {
 </TabItem>
 </Tabs>
 
-Methods return `void` / Kotlin `Unit` or parameterized `IdempotencyResult<T>`. The method body returns `Executed`; Once
-supplies `Duplicate` when the method is skipped. A null wrapper or an application-supplied `Duplicate` causes an
-`IllegalStateException` and rollback before commit; `Executed(null)` is valid. Other return types and invalid
-declarations are unsupported. Void methods treat duplicates as a normal return.
-
-Unlike [programmatic callbacks](programmatic.md), annotated methods returning `IdempotencyResult<T>` must construct
-`IdempotencyResult.executed(value)` explicitly. Their declared return type must also accommodate the proxy returning
-`Duplicate` when the method is skipped.
+Methods return `void` / Kotlin `Unit` or parameterized `IdempotencyResult<T>`. A result-returning method constructs
+`IdempotencyResult.executed(value)` explicitly. `Executed(null)` is valid. A null wrapper or an application-supplied
+`Duplicate` or `Mismatch` causes an `IllegalStateException` and rollback. Once supplies `Duplicate` when a
+result-returning method is skipped. Void methods return normally.
 
 Named SpEL parameters require Java parameter metadata (`-parameters`); positional `#p0` also works. Kotlin beans must be
 open, normally through the Kotlin Spring plugin. Self-invocation bypasses the proxy.
@@ -88,6 +84,11 @@ integration](integrations.md).
 SpEL supports positional `#p0` / `#a0`, discovered parameter names, and Spring bean references such as
 `@requestKeys.forOrder(#p0)`. A null result or a key that cannot normalize to a non-blank string is rejected before
 business work.
+
+## Request fingerprinting
+
+Annotated methods identify requests by scope and key. To detect reuse of a key with changed content, supply a
+request fingerprint through the [programmatic API](programmatic.md#request-fingerprinting).
 
 ## Validation and proxy boundaries
 
