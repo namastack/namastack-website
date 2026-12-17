@@ -16,6 +16,10 @@ namastack:
   outbox:
     enabled: true                              # Enable outbox functionality (default: true)
 
+    # Batch Scheduling (since 2.1.0)
+    scheduling:
+      batch-size: 256                          # Maximum records per insert batch (default: 256)
+
     # Polling Configuration
     polling:
       trigger: fixed                           # Polling strategy: fixed|adaptive (default: fixed)
@@ -179,6 +183,16 @@ This prevents all outbox beans from being created, useful for:
 - Conditional feature flags
 
 ---
+
+## Scheduling Batch Size
+
+`namastack.outbox.scheduling.batch-size` sets the maximum number of outbox records per JDBC or
+MongoDB insert batch for [`scheduleMany()`](scheduling.md#batch-scheduling). The default is
+`256`. Use a positive integer. Each matching handler contributes one record per payload.
+
+This setting leaves individual `schedule()` calls unchanged. To control how many keys workers
+select, use `polling.batch-size`. To group JDBC writes after processing, configure
+[completion batching](database.md#completion-batching).
 
 ## Automatic Scheduling
 

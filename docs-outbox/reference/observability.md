@@ -104,8 +104,8 @@ The observability module exposes two kinds of metrics:
 - **Observation-based timers** for actual scheduling and processing work
 - **Gauge metrics** for current outbox state
 
-Observation-based metrics are event-driven. They measure real calls to `Outbox.schedule(...)` and
-handler dispatches. Gauges read cached state collected in the background. Scraping or publishing
+Observation-based metrics measure scheduling calls, record attempts, and handler dispatches.
+Gauges read cached state collected in the background. Scraping or publishing
 metrics never queries the outbox database.
 
 ### Observation Metrics
@@ -115,6 +115,10 @@ metrics never queries the outbox database.
 | `outbox.record.schedule` | timer | Time spent scheduling one outbox operation                                | `outbox.channel`                                             |
 | `outbox.record.attempt`  | timer | Time spent processing one fully materialized record                       | `outbox.channel`, `outbox.processing.outcome`                |
 | `outbox.record.process`  | timer | Time spent dispatching one outbox record to a primary or fallback handler | `outbox.channel`, `outbox.handler.kind`, `outbox.handler.id` |
+
+The `outbox.record.schedule` timer counts calls. One non-empty
+[`scheduleMany()`](scheduling.md#batch-scheduling) call adds one observation, even if 150 events
+produce 300 records across two insert batches. An empty list produces no observation.
 
 Use these metrics for latency, throughput, and error monitoring:
 
@@ -293,8 +297,8 @@ dimensions unless you fully control their cardinality.
 | `outbox.record.key`            | `outbox.record.attempt`, `outbox.record.process` | Business key                                                                    |
 | `outbox.processing.group`      | `outbox.record.attempt`, `outbox.record.process` | Persisted processing group                                                      |
 | `outbox.delivery.attempt`      | `outbox.record.attempt`, `outbox.record.process` | Current delivery attempt (`failureCount + 1`)                                   |
-| `outbox.schedule.record.key`   | `outbox.record.schedule`                         | Explicit schedule key, or `auto-generated` for overloads without a key argument |
-| `outbox.schedule.payload.type` | `outbox.record.schedule`                         | Simple class name of the scheduled payload                                      |
+| `outbox.schedule.record.key`   | `outbox.record.schedule`                         | Explicit key or `auto-generated` for `schedule()`, and `batch` for `scheduleMany()` |
+| `outbox.schedule.payload.type` | `outbox.record.schedule`                         | Simple class name of the payload or, for `scheduleMany()`, the list (for example, `ArrayList`) |
 
 ## Tracing
 
@@ -353,6 +357,10 @@ At scheduling time, `OutboxObservabilityTracingContextProvider` serializes the a
 into the outbox record's `context` map using the configured Micrometer `Propagator`. With W3C Trace
 Context this usually stores headers such as `traceparent` and `tracestate`.
 
+With `scheduleMany()`, all records from the call share the scheduling span as their parent.
+Each record still gets its own attempt span when processing starts. Use `outbox.record.id` and
+`outbox.record.key` on those spans to identify individual deliveries and their business keys.
+
 At processing time, `outbox.record.attempt` uses a Micrometer receiver context, so the tracing
 bridge can read the stored propagation headers and create a child span under the original producer
 trace. Primary and fallback `outbox.record.process` observations are children of that attempt.
@@ -361,7 +369,9 @@ the attempt without creating additional spans.
 
 Core invokes each instrumentation hook at its actual operation boundary:
 
-- `OutboxService` invokes `schedule` around record creation and persistence.
+- `OutboxService` invokes `schedule` around record creation and persistence. For a non-empty
+  `scheduleMany()` call, `OutboxScheduleInvocation.payload` contains the entire input list and
+  `recordKey` is `"batch"`.
 - `OutboxRecordProcessorChainInvoker` invokes `processRecord` around one complete processor-chain attempt.
 - `OutboxHandlerInvoker` invokes `invokeHandler` around one primary handler invocation.
 - `OutboxFallbackHandlerInvoker` invokes `invokeHandler` around one fallback handler invocation.

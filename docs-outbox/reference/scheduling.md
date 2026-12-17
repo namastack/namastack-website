@@ -3,7 +3,7 @@ custom_edit_url: null
 pagination_prev: null
 pagination_next: null
 title: Record Scheduling
-description: Schedule records via the Outbox Service API or use Spring's event system with @OutboxEvent.
+description: Schedule individual events or batches with the Outbox API, or use Spring's event system with @OutboxEvent.
 sidebar_position: 2
 ---
 
@@ -14,9 +14,10 @@ import TabItem from '@theme/TabItem';
 
 ## Outbox Service API
 
-Schedule records for processing via the `Outbox` service:
+Use `outbox.schedule(payload)` for a single event and [`outbox.scheduleMany(payloads)`](#batch-scheduling)
+for a list of events. Passing a list to `schedule()` treats the list itself as one payload.
 
-Every `schedule()` overload requires an active Spring-managed transaction on the calling thread.
+Every `schedule()` call and every non-empty `scheduleMany()` call requires an active Spring-managed transaction on the calling thread.
 Calls without one throw `IllegalStateException` before collecting context or persisting records.
 Place both the business write and scheduling call inside a proxied `@Transactional` method or a
 `TransactionTemplate` callback. Calling a `@Transactional` method from another method on the same
@@ -87,16 +88,67 @@ public class OrderService {
 </TabItem>
 </Tabs>
 
+### Batch Scheduling
+
+Since 2.1.0, `scheduleMany()` lets you schedule multiple events in one transaction. For independent
+events, pass just the list. Each payload gets its own generated UUID key. For ordered processing,
+provide a key selector. Outbox calls it once per payload and generates a UUID for any `null` result.
+
+The following methods show how to group order updates by order ID and schedule independent audit
+events. Both methods belong to a Spring service with an injected `Outbox`.
+
+<Tabs>
+<TabItem value="kotlin" label="Kotlin">
+
+```kotlin
+@Transactional
+fun scheduleUpdates(events: List<OrderUpdatedRecord>) {
+    outbox.scheduleMany(events) { event -> "order-${event.orderId}" }
+}
+
+@Transactional
+fun scheduleAuditEvents(events: List<AuditEvent>) {
+    outbox.scheduleMany(events)
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+@Transactional
+public void scheduleUpdates(List<OrderUpdatedRecord> events) {
+    outbox.scheduleMany(events, event -> "order-" + event.orderId());
+}
+
+@Transactional
+public void scheduleAuditEvents(List<AuditEvent> events) {
+    outbox.scheduleMany(events);
+}
+```
+
+</TabItem>
+</Tabs>
+
+Outbox collects [global context](context-propagation.md) and resolves handlers for each payload.
+Each matching handler gets a separate record. All records for one payload share its business key.
+If you need to supply additional context per event, use the `schedule()` overload that accepts a context map.
+
+JDBC and MongoDB split the records into [insert batches](configuration.md#scheduling-batch-size).
+For example, 150 events with two matching handlers each produce 300 records. At the default batch
+size, Outbox writes 256 records and then 44. Both writes participate in the business transaction.
+Rolling it back discards both batches. An empty list returns immediately, even outside a transaction.
+
 ### Processing Groups
 
 :::info Available since 2.0.0
 Processing groups are available since version 2.0.0.
 :::
 
-`schedule()` always takes the business key. When [Processing Groups](processing-groups.md) are
-enabled, one delivery record is created per matching handler in that handler's group. Records
-from the same call share the business key (including an auto-generated one), payload, context,
-and creation timestamp.
+Both `schedule()` and the `scheduleMany()` key selector use business keys. When
+[Processing Groups](processing-groups.md) are enabled, each delivery belongs to its handler's group.
+Records for the same payload share the business key (including an auto-generated one), payload,
+context, and creation timestamp.
 
 ### Record Lifecycle
 
