@@ -25,10 +25,10 @@ complete behavior and the required deployment sequence.
 Processing groups are available since version 2.0.0.
 :::
 
-Each delivery runs through this chain independently. With grouped scheduling enabled, failure
-blocking applies to `(processing group, business key)`: a pending retry or permanent failure
-blocks the deliveries of all handlers in the same group for that key. A successful fallback
-with disposition `COMPLETE` unblocks it; disposition `FAIL` keeps it blocked.
+Each delivery runs through this chain independently. With grouped scheduling and the default
+ordering policy, a [delayed first attempt](scheduling.md#delayed-processing), pending retry,
+or permanent failure blocks later deliveries in the same group for that business key. A successful
+fallback with disposition `COMPLETE` unblocks the key. Disposition `FAIL` keeps it blocked.
 
 All groups share worker and database capacity. See [Processing Groups](processing-groups.md)
 for configuration and ordering details.
@@ -181,7 +181,7 @@ The following options control how records are processed:
 
 | Property                                                 | Default | Description                                                     |
 |----------------------------------------------------------|---------|-----------------------------------------------------------------|
-| `namastack.outbox.processing.stop-on-first-failure`      | `true`  | Stop processing on first failure                                |
+| `namastack.outbox.processing.stop-on-first-failure`      | `true`  | Block later records on the key during delays, retries, or failures |
 | `namastack.outbox.processing.delete-completed-records`   | `false` | Delete records after completion                                 |
 | `namastack.outbox.processing.executor-core-pool-size`    | `4`     | Core threads for processing (platform threads)                  |
 | `namastack.outbox.processing.executor-max-pool-size`     | `8`     | Maximum threads for processing (platform threads)               |

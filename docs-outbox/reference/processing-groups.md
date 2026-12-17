@@ -193,9 +193,9 @@ group ID and a processing group are unrelated concepts.
 
 For each stored key, repositories load records by ascending `createdAt`, then ascending `id`.
 The scheduler invokes those deliveries synchronously, one at a time. With the default
-`processing.stop-on-first-failure=true`, a pending retry or permanent failure blocks subsequent
-deliveries only for that group and business key. This includes deliveries to other handlers in
-the same group.
+`processing.stop-on-first-failure=true`, a [delayed first attempt](scheduling.md#delayed-processing),
+pending retry, or permanent failure blocks subsequent deliveries only for that group and business
+key. This includes deliveries to other handlers in the same group.
 
 A successful fallback with disposition `COMPLETE` releases that boundary. A throwing fallback
 or disposition `FAIL` leaves the record failed and the boundary blocked. With
