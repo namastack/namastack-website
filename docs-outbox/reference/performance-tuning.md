@@ -4,12 +4,23 @@ pagination_prev: null
 pagination_next: null
 title: Performance Tuning
 sidebar_position: 6
-description: Tune completion batching, polling, and consumer concurrency based on the bottleneck in your Outbox workload.
+description: Tune scheduling inserts, completion batching, polling, and consumer concurrency for your Outbox workload.
 ---
 
 # Performance Tuning
 
 Start with a workload that reflects your real transaction size, handler latency, key distribution, and retention policy. Record committed inserts/s, successful completions/s, backlog, and p99 processing latency. Change one setting at a time and compare runs of the same duration after warm-up. The [PostgreSQL benchmark](postgresql-benchmark.md) shows how these measurements fit together.
+
+## Batch inserts when scheduling multiple events
+
+If a business transaction produces several events, use [`scheduleMany()`](scheduling.md#batch-scheduling)
+to group JDBC or MongoDB inserts. Start with the [default of 256 records per insert batch](configuration.md#scheduling-batch-size).
+Measure transaction duration and memory use with representative payload sizes and handler counts.
+
+Outbox builds all delivery records for the call in memory before the first insert. Lowering
+`scheduling.batch-size` reduces the number of records sent to the database at once. To limit
+the number of records built at once, pass smaller lists to `scheduleMany()`. Keep those calls
+inside the same transaction when the entire operation must commit or roll back together.
 
 ## Batch completion writes when commits are the bottleneck
 
