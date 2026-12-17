@@ -29,9 +29,15 @@ at-least-once delivery does not guarantee eventual business success.
 ### Ordering Per Key
 
 Records with the same key are processed sequentially, ordered by `createdAt` and then by `id`.
-With `stop-on-first-failure=true` (the default), a failed record or a pending retry prevents
-later records with that key from being processed. A successful fallback with disposition
+[`notBefore`](scheduling.md#delayed-processing) controls when a record becomes eligible and
+leaves its position in that order unchanged.
+
+With `stop-on-first-failure=true` (the default), a delayed first attempt, a pending retry, or
+a failed record blocks later records on the same key. A successful fallback with disposition
 `COMPLETE` completes the failed record and unblocks the key.
+
+With `stop-on-first-failure=false`, the worker can skip a failed record or one that is not yet
+due and process a later eligible record. The delayed record still waits until `notBefore`.
 
 With [Processing Groups](processing-groups.md) enabled, the ordering boundary is
 `(processing group, business key)` within one outbox. Every matching handler receives its own
@@ -40,9 +46,7 @@ within a partition are processed concurrently, and all groups share worker and d
 
 The order follows record timestamps and IDs, not transaction commit order or business-event
 causality. Records from one scheduling call share a timestamp. A concurrent producer can commit
-a record with an earlier timestamp after another record has already been processed. With
-`stop-on-first-failure=false`, later records are processed even when earlier ones failed or are
-waiting for a retry.
+a record with an earlier timestamp after another record has already been processed.
 
 ### Failure Recovery
 

@@ -146,9 +146,10 @@ deserialize records and remove such records as well.
 
 ### Age of Failed Records
 
-The age of a `FAILED` record is measured by `nextRetryAt`, the scheduled time of its last attempt.
-It is a lower bound for the time the record failed, not an exact failure timestamp: a record
-created at 10:00 and first processed and permanently failed at 18:00 still has `nextRetryAt` 10:00.
+The age of a `FAILED` record is measured from `nextRetryAt`, the scheduled time of its last attempt.
+For example, an immediately eligible record created at 10:00 that fails permanently on its first
+attempt at 18:00 still has `nextRetryAt` 10:00. If you [delay the first attempt](scheduling.md#delayed-processing)
+until 17:00, the same failure leaves `nextRetryAt` at 17:00.
 Choose a failed-record retention that is clearly longer than the time your records may wait before
 being processed.
 

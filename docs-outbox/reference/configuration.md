@@ -37,7 +37,7 @@ namastack:
 
     # Processing Configuration
     processing:
-      stop-on-first-failure: true              # Stop processing on first failure (default: true)
+      stop-on-first-failure: true              # Block the key on delays, retries, or failures (default: true)
       delete-completed-records: false          # Delete records after completion (default: false)
       executor-core-pool-size: 4               # Core threads for processing (default: 4, platform threads)
       executor-max-pool-size: 8                # Maximum threads for processing (default: 8, platform threads)

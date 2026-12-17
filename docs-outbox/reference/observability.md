@@ -172,10 +172,11 @@ Use gauges for operational state:
 - delivery staleness: `outbox.instance.records.oldest.age` and `outbox.instance.records.overdue.age`
 - cluster health: `outbox.cluster.instances.active` and `outbox.cluster.partitions.unassigned`
 
-The oldest age includes `NEW` records waiting for a future retry. The overdue age includes only
-`NEW` records due at collection time. When `stop-on-first-failure` is enabled, it excludes records
-blocked by an earlier incomplete record with the same key, using the poller's ordering by creation
-time and record ID. It can include records currently being processed.
+The oldest age includes `NEW` records waiting for a [delayed first attempt](scheduling.md#delayed-processing)
+or a future retry. The overdue age includes only `NEW` records due at collection time. When
+`stop-on-first-failure` is enabled, it excludes records blocked by an earlier incomplete record
+with the same key, using the poller's ordering by creation time and record ID. It can include
+records currently being processed.
 
 Both ages are sampled by the background collector and remain unchanged until the next collection.
 They report zero when no records match or no partitions are assigned, and `NaN` before the first
@@ -360,6 +361,10 @@ Context this usually stores headers such as `traceparent` and `tracestate`.
 With `scheduleMany()`, all records from the call share the scheduling span as their parent.
 Each record still gets its own attempt span when processing starts. Use `outbox.record.id` and
 `outbox.record.key` on those spans to identify individual deliveries and their business keys.
+
+With `notBefore`, the scheduling span ends when `schedule()` returns. The first attempt span
+starts when processing begins and uses the stored trace context. The wait between these spans
+contributes to neither span's duration.
 
 At processing time, `outbox.record.attempt` uses a Micrometer receiver context, so the tracing
 bridge can read the stored propagation headers and create a child span under the original producer

@@ -49,8 +49,8 @@ sequenceDiagram
 
 Records with the same key are processed sequentially, ordered by `createdAt` and then by `id`.
 Records with different keys are processed in parallel, so there is no global ordering bottleneck.
-With the default strict failure handling, a failed record or a pending retry blocks later
-records with the same key.
+By default, a [delayed first attempt](scheduling.md#delayed-processing), a pending retry,
+or a failed record blocks later records with the same key.
 
 The order follows record timestamps, not transaction commit order: a concurrent transaction can
 commit a record with an earlier timestamp after a later one has already been processed.
@@ -61,7 +61,8 @@ groups process the same business key independently.
 
 ### Controlling Failure Behavior
 
-Control how the scheduler handles failures within a key sequence:
+The same setting controls whether later records can pass a failed record or one that is
+waiting for its first attempt or a retry.
 
 <Tabs>
 <TabItem value="enabled" label="Enabled (Default)">
@@ -74,7 +75,7 @@ namastack:
 ```
 
 **Behavior:**
-- When one record fails, processing stops for remaining records with the same key
+- Later records on the same key wait behind delayed, retrying, or failed records
 - Maintains strict ordering within key sequences
 - Prevents cascading issues from dependent records
 - **Recommended**: When records within a key have dependencies
@@ -90,7 +91,7 @@ namastack:
 ```
 
 **Behavior:**
-- Failed records don't block independent records with the same key
+- The scheduler can skip failed records and records that are not yet due
 - Maximizes throughput for independent records
 - **Recommended**: When records within a key are independent
 
