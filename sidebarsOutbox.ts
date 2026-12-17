@@ -78,7 +78,7 @@ const sidebars: SidebarsConfig = {
           'Upgrade an existing Namastack Outbox application while preserving its records and delivery state.',
         slug: '/migrations',
       },
-      items: ['migrations/2-0-0'],
+      items: ['migrations/2-0-0', 'migrations/sql-server-nvarchar'],
     },
   ],
 };
