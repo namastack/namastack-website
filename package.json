@@ -40,7 +40,7 @@
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.1",
     "@vercel/routing-utils": "6.6.2",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   },
   "overrides": {
     "serialize-javascript": "^7.0.5"
