@@ -511,64 +511,124 @@
       "permanent": true
     },
     {
-      "source": "/once/0.1.x/concepts/:path(.*)",
+      "source": "/once/1.0.x/concepts/:path(.*)",
       "destination": "/once/reference/concepts/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/concepts/:path*",
+      "source": "/once/1.0.x/concepts/:path*",
       "destination": "/once/reference/concepts/:path*",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/usage/:path(.*)",
+      "source": "/once/1.0.x/usage/:path(.*)",
       "destination": "/once/reference/usage/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/usage/:path*",
+      "source": "/once/1.0.x/usage/:path*",
       "destination": "/once/reference/usage/:path*",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/persistence/:path(.*)",
+      "source": "/once/1.0.x/persistence/:path(.*)",
       "destination": "/once/reference/persistence/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/persistence/:path*",
+      "source": "/once/1.0.x/persistence/:path*",
       "destination": "/once/reference/persistence/:path*",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/operations/:path(.*)",
+      "source": "/once/1.0.x/operations/:path(.*)",
       "destination": "/once/reference/operations/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/operations/:path*",
+      "source": "/once/1.0.x/operations/:path*",
       "destination": "/once/reference/operations/:path*",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/configuration/:path(.*)",
+      "source": "/once/1.0.x/configuration/:path(.*)",
       "destination": "/once/reference/configuration/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/configuration/:path*",
+      "source": "/once/1.0.x/configuration/:path*",
       "destination": "/once/reference/configuration/:path*",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/examples/:path(.*)",
+      "source": "/once/1.0.x/examples/:path(.*)",
       "destination": "/once/reference/examples/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/examples/:path*",
+      "source": "/once/1.0.x/examples/:path*",
       "destination": "/once/reference/examples/:path*",
       "permanent": false
+    },
+    {
+      "source": "/once/0.1.x/concepts/:path(.*)",
+      "destination": "/once/0.1.x/reference/concepts/:path",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/concepts/:path*",
+      "destination": "/once/0.1.x/reference/concepts/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/usage/:path(.*)",
+      "destination": "/once/0.1.x/reference/usage/:path",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/usage/:path*",
+      "destination": "/once/0.1.x/reference/usage/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/persistence/:path(.*)",
+      "destination": "/once/0.1.x/reference/persistence/:path",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/persistence/:path*",
+      "destination": "/once/0.1.x/reference/persistence/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/operations/:path(.*)",
+      "destination": "/once/0.1.x/reference/operations/:path",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/operations/:path*",
+      "destination": "/once/0.1.x/reference/operations/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/configuration/:path(.*)",
+      "destination": "/once/0.1.x/reference/configuration/:path",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/configuration/:path*",
+      "destination": "/once/0.1.x/reference/configuration/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/examples/:path(.*)",
+      "destination": "/once/0.1.x/reference/examples/:path",
+      "permanent": true
+    },
+    {
+      "source": "/once/0.1.x/examples/:path*",
+      "destination": "/once/0.1.x/reference/examples/:path*",
+      "permanent": true
     },
     {
       "source": "/docs/once/concepts/:path(.*)",
@@ -691,64 +751,124 @@
       "permanent": true
     },
     {
-      "source": "/docs/once/0.1.x/concepts/:path(.*)",
+      "source": "/docs/once/1.0.x/concepts/:path(.*)",
       "destination": "/once/reference/concepts/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/concepts/:path*",
+      "source": "/docs/once/1.0.x/concepts/:path*",
       "destination": "/once/reference/concepts/:path*",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/usage/:path(.*)",
+      "source": "/docs/once/1.0.x/usage/:path(.*)",
       "destination": "/once/reference/usage/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/usage/:path*",
+      "source": "/docs/once/1.0.x/usage/:path*",
       "destination": "/once/reference/usage/:path*",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/persistence/:path(.*)",
+      "source": "/docs/once/1.0.x/persistence/:path(.*)",
       "destination": "/once/reference/persistence/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/persistence/:path*",
+      "source": "/docs/once/1.0.x/persistence/:path*",
       "destination": "/once/reference/persistence/:path*",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/operations/:path(.*)",
+      "source": "/docs/once/1.0.x/operations/:path(.*)",
       "destination": "/once/reference/operations/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/operations/:path*",
+      "source": "/docs/once/1.0.x/operations/:path*",
       "destination": "/once/reference/operations/:path*",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/configuration/:path(.*)",
+      "source": "/docs/once/1.0.x/configuration/:path(.*)",
       "destination": "/once/reference/configuration/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/configuration/:path*",
+      "source": "/docs/once/1.0.x/configuration/:path*",
       "destination": "/once/reference/configuration/:path*",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/examples/:path(.*)",
+      "source": "/docs/once/1.0.x/examples/:path(.*)",
       "destination": "/once/reference/examples/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/examples/:path*",
+      "source": "/docs/once/1.0.x/examples/:path*",
       "destination": "/once/reference/examples/:path*",
       "permanent": false
+    },
+    {
+      "source": "/docs/once/0.1.x/concepts/:path(.*)",
+      "destination": "/once/0.1.x/reference/concepts/:path",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/concepts/:path*",
+      "destination": "/once/0.1.x/reference/concepts/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/usage/:path(.*)",
+      "destination": "/once/0.1.x/reference/usage/:path",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/usage/:path*",
+      "destination": "/once/0.1.x/reference/usage/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/persistence/:path(.*)",
+      "destination": "/once/0.1.x/reference/persistence/:path",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/persistence/:path*",
+      "destination": "/once/0.1.x/reference/persistence/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/operations/:path(.*)",
+      "destination": "/once/0.1.x/reference/operations/:path",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/operations/:path*",
+      "destination": "/once/0.1.x/reference/operations/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/configuration/:path(.*)",
+      "destination": "/once/0.1.x/reference/configuration/:path",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/configuration/:path*",
+      "destination": "/once/0.1.x/reference/configuration/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/examples/:path(.*)",
+      "destination": "/once/0.1.x/reference/examples/:path",
+      "permanent": true
+    },
+    {
+      "source": "/docs/once/0.1.x/examples/:path*",
+      "destination": "/once/0.1.x/reference/examples/:path*",
+      "permanent": true
     },
     {
       "source": "/docs/outbox/2.1.x/:path(.*)",
@@ -781,22 +901,22 @@
       "permanent": true
     },
     {
-      "source": "/docs/once/0.1.x/:path(.*)",
+      "source": "/docs/once/1.0.x/:path(.*)",
       "destination": "/once/:path",
       "permanent": false
     },
     {
-      "source": "/docs/once/0.1.x/:path*",
+      "source": "/docs/once/1.0.x/:path*",
       "destination": "/once/:path*",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/:path(.*)",
+      "source": "/once/1.0.x/:path(.*)",
       "destination": "/once/:path",
       "permanent": false
     },
     {
-      "source": "/once/0.1.x/:path*",
+      "source": "/once/1.0.x/:path*",
       "destination": "/once/:path*",
       "permanent": false
     },
