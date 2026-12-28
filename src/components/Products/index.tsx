@@ -1,4 +1,6 @@
 import React, {useId, useState} from 'react';
+import {useLocation} from '@docusaurus/router';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import CodeBlock from '@theme/CodeBlock';
@@ -6,7 +8,10 @@ import {IconArrowRight, IconBrandGithub, IconCheck} from '@tabler/icons-react';
 import SponsorSection from '@site/src/components/SponsorSection';
 import outboxVersions from '@site/outbox_versions.json';
 import onceVersions from '@site/once_versions.json';
+import MountainLake from './MountainLake';
 import styles from './styles.module.css';
+
+const EventWaves = React.lazy(() => import('./EventWaves'));
 
 type Product = 'outbox' | 'once';
 
@@ -251,9 +256,18 @@ function ProductSpotlight({product}: {product: Product}) {
 }
 
 export function ProductHome() {
+  const {search} = useLocation();
+  const waves = useIsBrowser() && new URLSearchParams(search).get('effect') === 'waves';
   return (
     <main className={styles.page}>
-      <header className={styles.homeHero}>
+      <header className={styles.homeHero} data-zen={!waves || undefined}>
+        {waves ? (
+          <React.Suspense fallback={null}>
+            <EventWaves />
+          </React.Suspense>
+        ) : (
+          <MountainLake />
+        )}
         <div className={styles.container}>
           <div className={styles.homeIntro}>
             <span className={styles.eyebrow}>Namastack · Open source · Spring Boot</span>

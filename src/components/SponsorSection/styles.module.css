@@ -26,14 +26,14 @@
 
 .primaryButton {
   color: var(--ns-accent-ink);
-  background: var(--ns-accent);
-  border-color: var(--ns-accent);
+  background: var(--ns-accent-fill);
+  border-color: var(--ns-accent-fill);
 }
 
 .primaryButton:hover {
   color: var(--ns-accent-ink);
-  background: var(--ns-accent-hover);
-  border-color: var(--ns-accent-hover);
+  background: var(--ns-accent-fill-hover);
+  border-color: var(--ns-accent-fill-hover);
   text-decoration: none;
 }
 

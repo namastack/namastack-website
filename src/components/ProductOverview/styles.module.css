@@ -61,12 +61,12 @@
 }
 .primary {
   color: var(--ns-accent-ink);
-  background: var(--ns-accent);
-  border-color: var(--ns-accent);
+  background: var(--ns-accent-fill);
+  border-color: var(--ns-accent-fill);
 }
 .primary:hover {
   color: var(--ns-accent-ink);
-  background: var(--ns-accent-hover);
+  background: var(--ns-accent-fill-hover);
   text-decoration: none;
 }
 .secondary {

@@ -5,32 +5,34 @@
   --ns-font-display: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --ns-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --ns-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ns-surface-base: #f7f6f2;
+  --ns-surface-base: #f8fafc;
   --ns-surface-raised: #ffffff;
-  --ns-surface-overlay: #efede7;
-  --ns-border-subtle: #dedbd1;
-  --ns-border-active: #b9b3a3;
-  --ns-grid-line: rgb(85 76 48 / 8%);
-  --ns-text-primary: #171611;
-  --ns-text-muted: #656156;
-  --ns-text-dim: #8d887c;
-  --ns-accent: #a77d00;
-  --ns-accent-hover: #8d6900;
-  --ns-accent-ink: #10100d;
-  --ns-code-string: #087a50;
-  --ns-code-comment: #777166;
+  --ns-surface-overlay: #f1f5f9;
+  --ns-border-subtle: #e2e8f0;
+  --ns-border-active: #cbd5e1;
+  --ns-grid-line: rgb(71 85 105 / 8%);
+  --ns-text-primary: #0f172a;
+  --ns-text-muted: #475569;
+  --ns-text-dim: #64748b;
+  --ns-accent: #826000;
+  --ns-accent-hover: #684c00;
+  --ns-accent-fill: #ffd54f;
+  --ns-accent-fill-hover: #ffe082;
+  --ns-accent-ink: #0f172a;
+  --ns-code-string: #06674c;
+  --ns-code-comment: #526277;
   --ns-status-success: #087a50;
 
   --ifm-font-family-base: var(--ns-font-body);
   --ifm-heading-font-family: var(--ns-font-display);
   --ifm-font-family-monospace: var(--ns-font-mono);
-  --ifm-color-primary: #987200;
-  --ifm-color-primary-dark: #896700;
-  --ifm-color-primary-darker: #816100;
-  --ifm-color-primary-darkest: #6a5000;
-  --ifm-color-primary-light: #a77d00;
-  --ifm-color-primary-lighter: #b88b00;
-  --ifm-color-primary-lightest: #ca9a00;
+  --ifm-color-primary: var(--ns-accent);
+  --ifm-color-primary-dark: #755600;
+  --ifm-color-primary-darker: #6e5100;
+  --ifm-color-primary-darkest: #5b4300;
+  --ifm-color-primary-light: #8f6a00;
+  --ifm-color-primary-lighter: #966e00;
+  --ifm-color-primary-lightest: #a97d00;
   --ifm-background-color: var(--ns-surface-base);
   --ifm-background-surface-color: var(--ns-surface-raised);
   --ifm-color-content: var(--ns-text-primary);
@@ -43,9 +45,9 @@
   --ifm-global-radius: 4px;
   --ifm-card-border-radius: 8px;
   --ifm-toc-border-color: var(--ns-border-subtle);
-  --docusaurus-highlighted-code-line-bg: rgb(167 125 0 / 10%);
+  --docusaurus-highlighted-code-line-bg: rgb(255 213 79 / 10%);
   --search-local-highlight-color: var(--ns-accent);
-  --search-local-hit-active-color: #090a0f;
+  --search-local-hit-active-color: #ffffff;
 }
 
 [data-theme='dark'] {
@@ -60,6 +62,10 @@
   --ns-text-dim: #667085;
   --ns-accent: #ffd54f;
   --ns-accent-hover: #ffe082;
+  --ns-accent-fill: var(--ns-accent);
+  --ns-accent-fill-hover: var(--ns-accent-hover);
+  --ns-accent-ink: #10100d;
+  --search-local-hit-active-color: #090a0f;
   --ns-code-string: #34d399;
   --ns-code-comment: #64748b;
   --ns-status-success: #10b981;
@@ -76,17 +82,19 @@
 
 html[data-namastack-product='once'],
 [data-product='once'] {
-  --ns-accent: #087f75;
+  --ns-accent: #08756c;
   --ns-accent-hover: #06685f;
+  --ns-accent-fill: var(--ns-accent);
+  --ns-accent-fill-hover: var(--ns-accent-hover);
   --ns-accent-ink: #ffffff;
-  --ifm-color-primary: #087f75;
+  --ifm-color-primary: var(--ns-accent);
   --ifm-color-primary-dark: #077269;
   --ifm-color-primary-darker: #076c63;
   --ifm-color-primary-darkest: #065952;
   --ifm-color-primary-light: #098c81;
   --ifm-color-primary-lighter: #099287;
   --ifm-color-primary-lightest: #0aa59a;
-  --docusaurus-highlighted-code-line-bg: rgb(8 127 117 / 10%);
+  --docusaurus-highlighted-code-line-bg: rgb(8 117 108 / 10%);
 }
 
 html[data-theme='dark'][data-namastack-product='once'],
@@ -262,6 +270,10 @@ a {
   box-shadow: none;
 }
 
+[data-theme='light'] .navbar__search-input::placeholder {
+  color: var(--ns-text-dim);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -274,14 +286,14 @@ a {
 
 .button--primary {
   color: var(--ns-accent-ink);
-  background: var(--ns-accent);
-  border-color: var(--ns-accent);
+  background: var(--ns-accent-fill);
+  border-color: var(--ns-accent-fill);
 }
 
 .button--primary:hover {
   color: var(--ns-accent-ink);
-  background: var(--ns-accent-hover);
-  border-color: var(--ns-accent-hover);
+  background: var(--ns-accent-fill-hover);
+  border-color: var(--ns-accent-fill-hover);
 }
 
 .button.button--secondary,
@@ -348,6 +360,10 @@ a {
   color: var(--ns-text-muted);
   font-size: 0.96rem;
   line-height: 1.75;
+}
+
+[data-theme='light'] .theme-doc-markdown :is(p, li, td) > a:is(:not([class]), [class='']) {
+  text-decoration: underline;
 }
 
 .theme-doc-markdown h1,
@@ -532,12 +548,12 @@ table th {
   --cc-primary-color: var(--ns-text-primary);
   --cc-secondary-color: var(--ns-text-muted);
   --cc-link-color: var(--ns-accent);
-  --cc-btn-primary-bg: var(--ns-accent);
+  --cc-btn-primary-bg: var(--ns-accent-fill);
   --cc-btn-primary-color: var(--ns-accent-ink);
-  --cc-btn-primary-border-color: var(--ns-accent);
-  --cc-btn-primary-hover-bg: var(--ns-accent-hover);
+  --cc-btn-primary-border-color: var(--ns-accent-fill);
+  --cc-btn-primary-hover-bg: var(--ns-accent-fill-hover);
   --cc-btn-primary-hover-color: var(--ns-accent-ink);
-  --cc-btn-primary-hover-border-color: var(--ns-accent-hover);
+  --cc-btn-primary-hover-border-color: var(--ns-accent-fill-hover);
   --cc-btn-secondary-bg: var(--ns-surface-raised);
   --cc-btn-secondary-color: var(--ns-text-primary);
   --cc-btn-secondary-border-color: var(--ns-border-active);
@@ -545,11 +561,11 @@ table th {
   --cc-btn-secondary-hover-color: var(--ns-text-primary);
   --cc-btn-secondary-hover-border-color: var(--ns-border-active);
   --cc-separator-border-color: var(--ns-border-subtle);
-  --cc-toggle-on-bg: var(--ns-accent);
+  --cc-toggle-on-bg: var(--ns-accent-fill);
   --cc-toggle-off-bg: var(--ns-border-active);
-  --cc-toggle-on-knob-bg: #090a0f;
+  --cc-toggle-on-knob-bg: var(--ns-accent-ink);
   --cc-toggle-off-knob-bg: var(--ns-text-muted);
-  --cc-toggle-enabled-icon-color: #090a0f;
+  --cc-toggle-enabled-icon-color: var(--cc-toggle-on-knob-bg);
   --cc-toggle-disabled-icon-color: var(--ns-surface-raised);
   --cc-toggle-readonly-bg: var(--ns-border-active);
   --cc-toggle-readonly-knob-bg: var(--ns-text-muted);
@@ -569,6 +585,7 @@ table th {
 }
 
 [data-theme='dark'] #cc-main {
+  --cc-toggle-on-knob-bg: #090a0f;
   color-scheme: dark;
 }
 

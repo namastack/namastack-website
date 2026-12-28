@@ -247,7 +247,21 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} Namastack. Built with Docusaurus.`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: {
+        plain: {color: 'var(--ns-text-primary)', backgroundColor: 'var(--ns-surface-overlay)'},
+        styles: [
+          {
+            types: ['comment', 'prolog', 'doctype', 'cdata'],
+            style: {color: 'var(--ns-code-comment)', fontStyle: 'italic'},
+          },
+          {types: ['string', 'attr-value', 'inserted'], style: {color: 'var(--ns-code-string)'}},
+          {types: ['punctuation', 'operator'], style: {color: 'var(--ns-text-muted)'}},
+          {types: ['keyword', 'tag', 'selector', 'atrule'], style: {color: '#1e40af'}},
+          {types: ['function', 'function-variable', 'attr-name'], style: {color: '#6d28d9'}},
+          {types: ['property', 'variable', 'symbol', 'url'], style: {color: '#0e7490'}},
+          {types: ['number', 'boolean', 'constant', 'regex', 'deleted'], style: {color: '#9f1239'}},
+        ],
+      },
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['java'],
     },

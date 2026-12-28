@@ -21,6 +21,13 @@ npm run serve
 
 The production build is written to `build/`. Pull requests and pushes to `main` run the Website workflow to typecheck and build the site.
 
+### Homepage effects
+
+The [homepage](http://localhost:3000/) uses `MountainLake` by default. The sun rises once on page load.
+Move the pointer across the landscape for parallax or click to send ripples across the lake.
+Open [the waves preview](http://localhost:3000/?effect=waves) to try `EventWaves` instead.
+Both effects respect the system's reduced motion setting.
+
 ## Products, documentation and independent versions
 
 Public routes:

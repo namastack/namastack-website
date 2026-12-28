@@ -18,14 +18,30 @@
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--ns-border-subtle);
-  background: radial-gradient(
-    ellipse at 85% 30%,
-    color-mix(in srgb, var(--ns-accent) 5%, transparent),
-    transparent 55%
-  );
+  padding-top: 6.5rem;
+  background:
+    radial-gradient(ellipse at 0% 57%, color-mix(in srgb, var(--ns-accent-fill) 12%, transparent), transparent 40%),
+    radial-gradient(ellipse at 100% 57%, rgb(20 184 166 / 13%), transparent 40%),
+    var(--ns-surface-base);
 }
-.homeHero {
-  padding: 6rem 0 0;
+.lake,
+.waves {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 3.8rem);
+}
+.waves {
+  mask-image: radial-gradient(ellipse 47% 54% at 50% 38%, transparent 56%, #000 95%),
+    linear-gradient(transparent, #000 12% 86%, transparent 100%);
+  mask-composite: intersect;
+}
+.homeHero .container {
+  position: relative;
+}
+.homeHero .secondary {
+  background: var(--ns-surface-base);
 }
 .homeIntro h1 {
   margin: 1.25rem 0 1.4rem;
@@ -37,6 +53,9 @@
 .homeIntro h1 em {
   font-style: normal;
   color: var(--ns-accent);
+}
+:global([data-theme='light']) .homeIntro h1 em {
+  color: #b46a00;
 }
 .homeIntro p {
   max-width: 580px;
@@ -66,11 +85,11 @@
   border: 1px solid transparent;
 }
 .primary {
-  background: var(--ns-accent);
+  background: var(--ns-accent-fill);
   color: var(--ns-accent-ink);
 }
 .primary:hover {
-  background: var(--ns-accent-hover);
+  background: var(--ns-accent-fill-hover);
   color: var(--ns-accent-ink);
   text-decoration: none;
 }
@@ -102,7 +121,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 5rem;
+  margin-top: 8rem;
   padding: 1.3rem 0;
   color: var(--ns-text-muted);
   border-top: 1px solid var(--ns-border-subtle);
@@ -328,7 +347,7 @@
     font-size: clamp(2.8rem, 6vw, 4.5rem);
   }
   .facts {
-    margin-top: 2rem;
+    margin-top: 3rem;
   }
   .cardHeading .glyph {
     width: 95px;
@@ -345,9 +364,6 @@
 @media (max-width: 680px) {
   .container {
     width: calc(100% - 2rem);
-  }
-  .homeHero {
-    padding-top: 3rem;
   }
   .homeIntro h1 {
     font-size: 2.8rem;
@@ -401,12 +417,6 @@
     scroll-behavior: auto;
   }
 }
-.homeHero {
-  padding-top: 6.5rem;
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ns-accent) 8%, transparent), transparent 65%),
-    var(--ns-surface-base);
-}
 .homeIntro {
   max-width: 900px;
   margin-inline: auto;
@@ -441,7 +451,7 @@
 .productChooser .productCard {
   padding: 1.5rem;
   border-color: var(--ns-border-subtle);
-  border-top: 2px solid var(--ns-accent);
+  border-top: 2px solid var(--ns-accent-fill);
 }
 .productChooser .cardHeading {
   padding: 0.85rem 0;
@@ -545,7 +555,7 @@
   border-left: 2px solid var(--ns-accent);
 }
 .flow li[data-product] {
-  border-top: 2px solid var(--ns-accent);
+  border-top: 2px solid var(--ns-accent-fill);
 }
 .flow small {
   font-size: 0.7rem;
@@ -580,11 +590,21 @@
   .spotlightGrid {
     gap: 2rem;
   }
+  .homeHero {
+    --wave-height: clamp(8rem, 23vw, 11rem);
+    padding-top: calc(var(--wave-height) + 0.5rem);
+    background-position: top;
+    background-size: 100% calc(var(--wave-height) * 1.7);
+    background-repeat: no-repeat;
+  }
+  .waves {
+    height: var(--wave-height);
+  }
+  .waves {
+    mask-image: linear-gradient(transparent, #000 30% 90%, transparent);
+  }
 }
 @media (max-width: 760px) {
-  .homeHero {
-    padding-top: 3.5rem;
-  }
   .homeIntro h1 {
     font-size: clamp(2.4rem, 7.5vw, 3.8rem);
   }
@@ -604,5 +624,31 @@
   .resourceLinks {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+.homeHero[data-zen] {
+  background: var(--ns-surface-base);
+}
+.homeHero[data-zen] .facts {
+  margin-top: 13rem;
+}
+.homeHero[data-zen] .homeIntro p {
+  color: #b6c8da;
+}
+:global([data-theme='light']) .homeHero[data-zen] .homeIntro p {
+  color: #34445a;
+}
+@media (max-width: 996px) {
+  .homeHero[data-zen] {
+    --landscape-height: clamp(12rem, 45vw, 16rem);
+    padding-top: calc(var(--landscape-height) + 1.5rem);
+    background: var(--ns-surface-base);
+  }
+  .lake {
+    height: var(--landscape-height);
+  }
+  .homeHero[data-zen] .facts {
+    margin-top: 3rem;
   }
 }
