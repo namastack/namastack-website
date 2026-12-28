@@ -188,6 +188,23 @@ The following options control how records are processed:
 | `namastack.outbox.processing.executor-concurrency-limit` | `-1`    | Concurrency limit for virtual threads (`-1` unlimited)          |
 | `namastack.outbox.processing.shutdown-timeout`           | `30s`   | Maximum time to wait for processing to complete during shutdown |
 
-`processing.shutdown-timeout` bounds the wait for in-flight processing. The separate
-`instance.graceful-shutdown-timeout` is a propagation window after marking an instance as shutting
-down; it defaults to `0s`.
+## Graceful shutdown
+
+When the processing scheduler stops, each worker finishes the record it has already started.
+That includes retry scheduling, fallback handling and the completion write. In both
+[dispatch modes](polling.md#dispatch-modes), queued tasks exit without starting a handler.
+The remaining records keep their status, retry count and next eligible time.
+
+For example, suppose a single worker is processing **A1**. It has already loaded **A2** for
+the same key, and **B1** and **B2** are queued for another key. If the scheduler stops now,
+only **A1** finishes. After restart or takeover, the next poll can pick up **A2**, **B1** and
+**B2** under the usual [per-key ordering rules](guarantees.md#ordering-per-key).
+
+`processing.shutdown-timeout` limits how long the scheduler waits for the current run
+(default `30s`). A slow handler can continue after that wait expires. Even after a restart,
+the cancelled run skips subsequent records and the same scheduler waits for it to exit
+before starting a new run. A different instance can take over while a handler is still
+running, so [handlers must tolerate duplicates](guarantees.md#exactly-once-delivery).
+
+`instance.graceful-shutdown-timeout` controls the separate propagation window after the
+instance marks itself as shutting down. It defaults to `0s`.

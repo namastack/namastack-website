@@ -226,8 +226,10 @@ A continuous cycle stops selecting new keys when:
 - the application shuts down
 - a handler or payload type is unavailable on this instance and a compatibility cooldown starts
 
-Keys already submitted always finish before the cycle releases its partition assignment. The next
-cycle starts when the polling trigger fires.
+During a normal rebalance, workers finish the keys already submitted. During
+[graceful shutdown](processing.md#graceful-shutdown), workers finish only records already
+in progress. In both cases the cycle waits for all submitted tasks to exit before releasing
+its local partition assignment lock.
 
 **When to use it:**
 
