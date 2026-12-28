@@ -2,6 +2,8 @@
 title: Configuration
 ---
 
+import {VersionLabel} from '@site/src/components/VersionedCode';
+
 The persistence starter enables Once auto-configuration. The following properties and defaults match the current Spring
 configuration metadata.
 
@@ -62,7 +64,7 @@ an unsupported option is ignored.
 
 ## Modules
 
-The `namastack-once-bom:0.1.0` aligns all Once artifacts. For normal Spring Boot applications, select a persistence
+The <code>namastack-once-bom:<VersionLabel /></code> aligns all Once artifacts. For normal Spring Boot applications, select a persistence
 starter and optionally observability:
 
 | Artifact | Role |

@@ -30,7 +30,7 @@ metrics, also add the Prometheus Micrometer registry.
 <Tabs>
 <TabItem value="gradle" label="Gradle">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencies {
+<VersionedCode language="kotlin" template= {`dependencies {
       implementation(platform("io.namastack:namastack-outbox-bom:{{versionLabel}}"))
       implementation("io.namastack:namastack-outbox-starter-jdbc")
       implementation("io.namastack:namastack-outbox-observability")
@@ -46,7 +46,7 @@ metrics, also add the Prometheus Micrometer registry.
 </TabItem>
 <TabItem value="maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>

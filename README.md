@@ -71,8 +71,14 @@ publish through the existing Website production workflow. The workflow needs the
 repository setting **Allow GitHub Actions to create and approve pull requests**.
 It uses `GITHUB_TOKEN`; no cross-repository credentials are required.
 
-Patch releases share their existing documentation line: update that product's
-published snapshot and development docs as appropriate through a normal PR.
+Dependency examples follow the selected product and documentation line. Use
+`{{versionLabel}}` in a `VersionedCode` template and `<VersionLabel />` in
+prose or inline `<code>`. Both components come from `@site/src/components/VersionedCode`.
+The label matches the version menu (for example, `2.1.x` or `Next`). Keep
+historical versions in migration guides and benchmarks explicit.
+
+Patch releases share their existing documentation line. Update the published
+snapshot and development docs as appropriate through a normal PR.
 Prereleases stay in Next. A new snapshot must be a newer line; existing lines
 are never overwritten by the release workflow.
 

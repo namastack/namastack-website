@@ -3,21 +3,23 @@ title: Security Policy
 description: Supported Namastack Outbox versions and private vulnerability reporting.
 ---
 
+import versions from '@site/outbox_versions.json';
+
 # Security Policy
 
 ## Supported Versions
 
-Security updates are provided for the Namastack Outbox 2.0.x and 1.11.x release
-lines. Users should run the latest available patch release in their selected line.
+Run the latest available patch release in a supported Namastack Outbox line.
 
-| Version           | Status                                     | Supported |
-|-------------------|--------------------------------------------|-----------|
-| 2.0.x             | Current release line (starting with 2.0.0) | Yes       |
-| 1.11.x            | Supported release line                     | Yes       |
-| 1.10.x            | End of security support                    | No        |
-| 1.9.x             | End of security support                    | No        |
-| 1.8.x             | End of security support                    | No        |
-| 1.7.x and earlier | End of security support                    | No        |
+| Version           | Status                  | Supported |
+|-------------------|-------------------------|-----------|
+| {versions[0]}     | Current release line    | Yes       |
+| 2.0.x             | End of security support | No        |
+| 1.11.x            | Supported release line  | Yes       |
+| 1.10.x            | End of security support | No        |
+| 1.9.x             | End of security support | No        |
+| 1.8.x             | End of security support | No        |
+| 1.7.x and earlier | End of security support | No        |
 
 ## Reporting a Vulnerability
 

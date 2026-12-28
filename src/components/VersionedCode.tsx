@@ -2,26 +2,19 @@ import React from 'react';
 import CodeBlock from '@theme/CodeBlock';
 import {useDocsVersion} from '@docusaurus/plugin-content-docs/client';
 
+export function VersionLabel() {
+  return useDocsVersion().label;
+}
+
 type Props = {
   language: string;
   template: string;
-  version?: string;
 };
 
-export default function VersionedCode({language, template, version: artifactVersion}: Props) {
+export default function VersionedCode({language, template}: Props) {
   const version = useDocsVersion();
-  const vars = {
-    version: artifactVersion ?? version.version,
-    versionLabel: artifactVersion ?? version.label,
-  };
-
-  const code = template.replace(/{{(\w+)}}/g, (_, key) => {
-    return key in vars ? String(vars[key as keyof typeof vars]) : `{{${key}}}`;
-  });
-
-  return (
-    <CodeBlock language={language}>
-      {code}
-    </CodeBlock>
-  );
+  const code = template
+    .replaceAll('{{version}}', version.version)
+    .replaceAll('{{versionLabel}}', version.label);
+  return <CodeBlock language={language}>{code}</CodeBlock>;
 }

@@ -2,12 +2,14 @@
 title: Runnable examples
 ---
 
+import {VersionLabel} from '@site/src/components/VersionedCode';
+
 The examples live with the [Once
 implementation](https://github.com/namastack/namastack-once/tree/main/namastack-once-examples), and cover common
 application and persistence setups.
 
-To run an example with the released artifacts, set `namastackOnce = "0.1.0"` in the shared example catalog at
-`namastack-once-examples/gradle/libs.versions.toml`. Then run from the Java example directory:
+In `namastack-once-examples/gradle/libs.versions.toml`, replace the version label in
+<code>namastackOnce = "<VersionLabel />"</code> with the exact release version. Then run from the Java example directory:
 
 ```bash
 ./gradlew bootRun

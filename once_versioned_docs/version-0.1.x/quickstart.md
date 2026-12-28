@@ -4,38 +4,38 @@ title: Quickstart
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import VersionedCode, {VersionLabel} from '@site/src/components/VersionedCode';
 
-This guide uses Namastack Once **0.1.0**, Java 17 or later, Spring Boot 4.1 and a JDBC datasource.
+This guide uses Namastack Once **<VersionLabel />**, Java 17 or later, Spring Boot 4.1 and a JDBC datasource.
 
 ## 1. Add the dependencies
 
-Add the Once BOM, a persistence starter and your database driver. The artifacts are available from Maven Central:
+Add the Once BOM, a persistence starter and your database driver. The artifacts are available from Maven Central.
+
+Replace <code><VersionLabel /></code> with the exact release version you want to use.
 
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-```kotlin
-repositories {
+<VersionedCode language="kotlin" template={`repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation(platform("io.namastack:namastack-once-bom:0.1.0"))
+    implementation(platform("io.namastack:namastack-once-bom:{{versionLabel}}"))
     implementation("io.namastack:namastack-once-starter-jdbc")
     runtimeOnly("org.postgresql:postgresql")
-}
-```
+}`} />
 
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-```xml
-<dependencyManagement>
+<VersionedCode language="xml" template={`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
             <artifactId>namastack-once-bom</artifactId>
-            <version>0.1.0</version>
+            <version>{{versionLabel}}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -50,8 +50,7 @@ dependencies {
     <groupId>org.postgresql</groupId>
     <artifactId>postgresql</artifactId>
     <scope>runtime</scope>
-</dependency>
-```
+</dependency>`} />
 
 </TabItem>
 </Tabs>

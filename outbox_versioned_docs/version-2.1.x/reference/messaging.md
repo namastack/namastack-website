@@ -34,7 +34,7 @@ import VersionedCode from '@site/src/components/VersionedCode';
 <Tabs>
 <TabItem value="gradle" label="Gradle (Kotlin DSL)">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencies {
+<VersionedCode language="kotlin" template= {`dependencies {
       implementation(platform("io.namastack:namastack-outbox-bom:{{versionLabel}}"))
       implementation("io.namastack:namastack-outbox-kafka")
       implementation("io.namastack:namastack-outbox-rabbit")
@@ -44,7 +44,7 @@ import VersionedCode from '@site/src/components/VersionedCode';
 </TabItem>
 <TabItem value="maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
@@ -360,7 +360,7 @@ Rabbit outbox integration therefore requires correlated publisher confirms.
 <Tabs>
 <TabItem value="gradle" label="Gradle (Kotlin DSL)">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencies {
+<VersionedCode language="kotlin" template= {`dependencies {
     implementation(platform("io.namastack:namastack-outbox-bom:{{versionLabel}}"))
     implementation("io.namastack:namastack-outbox-rabbit")
 }`} />
@@ -368,7 +368,7 @@ Rabbit outbox integration therefore requires correlated publisher confirms.
 </TabItem>
 <TabItem value="maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>

@@ -13,16 +13,32 @@ assert.ok(read('').includes('namastack-once-v4.mp4'), 'Homepage must use the app
 assert.ok(read('once').includes('namastack-once-v4.png'), 'Once poster and social preview missing');
 assert.ok(read('docs').includes('/outbox/quickstart/'));
 assert.ok(read('docs').includes('/once/quickstart/'));
+
+// Strip syntax highlighting and React comments before checking copyable examples.
+const pageText = (route) => read(route).replace(/<[^>]*>/g, '').replaceAll('&quot;', '"');
 for (const product of metadata.products) {
-  for (const prefix of [
-    '',
-    'next/',
-    ...product.versions.slice(1).map((version) => `${version}/`),
-  ]) {
+  const latest = product.versions[0];
+  for (const line of ['next', ...product.versions]) {
+    const base = line === latest ? `${product.route}/` : `${product.route}/${line}/`;
+    const version = line === 'next' ? 'Next' : line;
+    const quickstart = pageText(`${base}quickstart`);
+    const gradle = quickstart.match(/io\.namastack:namastack-[\w-]+:([^"]+)"/)?.[1];
+    assert.equal(gradle, version, `Gradle version in ${base}quickstart`);
     assert.ok(
-      existsSync(path.join('build', product.route, prefix, 'quickstart/index.html')),
-      `${product.name} ${prefix} quickstart missing`,
+      quickstart.includes(`&lt;version&gt;${version}&lt;/version&gt;`),
+      `Maven version in ${base}quickstart`,
     );
+
+    if (product.id === 'once') {
+      assert.ok(quickstart.includes(`Namastack Once ${version}`));
+      assert.ok(pageText(`${base}reference/configuration`).includes(`namastack-once-bom:${version}`));
+      assert.ok(pageText(`${base}reference/examples`).includes(`namastackOnce = "${version}"`));
+      assert.ok(pageText(`${base}reference/persistence/jdbc`).includes(`namastack-once-bom:${version}`));
+    } else if (product.id === 'outbox' && (line === 'next' || Number.parseInt(line, 10) >= 2)) {
+      const modulith = pageText(`${base}reference/spring-modulith`);
+      assert.ok(modulith.includes(`BOM to select ${version}`));
+      assert.ok(modulith.includes(`namastack-outbox-bom:${version}`));
+    }
   }
 }
 const navbar = (html) => html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -51,7 +67,6 @@ for (const [source, target] of [
   assert.ok(read(source).includes(`url=${target}`), `Static fallback missing for ${source}`);
 }
 const once = read('once/quickstart');
-assert.match(once, /namastack-once-bom:\d+\.\d+\.\d+/);
 assert.ok(!once.includes('-SNAPSHOT') && !once.includes('Preview documentation'));
 assert.ok(!once.includes('mavenLocal()') && !once.includes('publishToMavenLocal'));
 assert.ok(read('outbox/next/migrations').includes('Migrations'));
@@ -128,18 +143,16 @@ for (const prefix of ['', ...metadata.outboxVersions.slice(1).map((version) => `
 }
 assert.ok(read('outbox/next').includes('/outbox/next/migrations/2-0-0/'));
 
-for (const product of ['outbox', 'once']) {
-  for (const policy of ['security-policy']) {
-    const route = `${product}/${policy}`;
-    assert.ok(existsSync(path.join('build', route, 'index.html')), `Missing policy: ${route}`);
-    assert.ok(
-      navbar(read('')).includes(`/${route}/`),
-      `Policy missing from Community menu: ${route}`,
-    );
-  }
+for (const {id, versions} of metadata.products) {
+  const route = `${id}/security-policy`;
+  assert.ok(navbar(read('')).includes(`/${route}/`), `Policy missing from Community menu: ${route}`);
   assert.ok(
-    read(`${product}/security-policy`).includes(`namastack-${product}/security/advisories/new`),
-    `Private reporting must target the correct repository: ${product}`,
+    read(route).includes(`<td>${versions[0]}</td><td>Current release line</td><td>Yes</td>`),
+    `Expected ${versions[0]} as the current supported release in ${route}`,
+  );
+  assert.ok(
+    read(route).includes(`namastack-${id}/security/advisories/new`),
+    `Private reporting must target the correct repository: ${id}`,
   );
 }
 

@@ -4,6 +4,7 @@ title: JDBC persistence
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import VersionedCode from '@site/src/components/VersionedCode';
 
 The JDBC starter supports PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, Oracle and H2. Add
 `namastack-once-starter-jdbc` and your JDBC driver. Marker and business writes must use the same datasource and matching
@@ -28,22 +29,19 @@ For example, select SQL Server by adding its driver and configuring a SQL Server
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-```kotlin
-implementation(platform("io.namastack:namastack-once-bom:0.1.0"))
+<VersionedCode language="kotlin" template={`implementation(platform("io.namastack:namastack-once-bom:{{versionLabel}}"))
 implementation("io.namastack:namastack-once-starter-jdbc")
-runtimeOnly("com.microsoft.sqlserver:mssql-jdbc")
-```
+runtimeOnly("com.microsoft.sqlserver:mssql-jdbc")`} />
 
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-```xml
-<dependencyManagement>
+<VersionedCode language="xml" template={`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
             <artifactId>namastack-once-bom</artifactId>
-            <version>0.1.0</version>
+            <version>{{versionLabel}}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -58,8 +56,7 @@ runtimeOnly("com.microsoft.sqlserver:mssql-jdbc")
     <groupId>com.microsoft.sqlserver</groupId>
     <artifactId>mssql-jdbc</artifactId>
     <scope>runtime</scope>
-</dependency>
-```
+</dependency>`} />
 
 </TabItem>
 </Tabs>

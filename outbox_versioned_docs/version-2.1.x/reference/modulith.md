@@ -10,7 +10,7 @@ slug: /reference/spring-modulith
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import VersionedCode from '@site/src/components/VersionedCode';
+import VersionedCode, {VersionLabel} from '@site/src/components/VersionedCode';
 
 # Spring Modulith Integration
 
@@ -96,7 +96,7 @@ Use Namastack Outbox with Spring Modulith when:
 
 ### Step 1: Add Dependencies
 
-Add Spring Modulith's Namastack starter and import the Namastack BOM to select **2.0.0** for its
+Add Spring Modulith's Namastack starter and import the Namastack BOM to select **<VersionLabel />** for its
 transitive outbox dependencies. The Modulith starter alone may select an older Namastack version.
 
 The examples use Spring Modulith `2.1.2`. Keep Spring Modulith aligned with your Spring Boot version
@@ -109,7 +109,7 @@ and rebuild and test the integration when changing either dependency.
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencyManagement {
+<VersionedCode language="kotlin" template= {`dependencyManagement {
     imports {
         mavenBom("org.springframework.modulith:spring-modulith-bom:2.1.2")
         mavenBom("io.namastack:namastack-outbox-bom:{{versionLabel}}")
@@ -128,7 +128,7 @@ dependencies {
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
@@ -175,7 +175,7 @@ dependencies {
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencyManagement {
+<VersionedCode language="kotlin" template= {`dependencyManagement {
     imports {
         mavenBom("org.springframework.modulith:spring-modulith-bom:2.1.2")
         mavenBom("io.namastack:namastack-outbox-bom:{{versionLabel}}")
@@ -194,7 +194,7 @@ dependencies {
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
@@ -391,7 +391,7 @@ Namastack API types, such as defining an `OutboxRetryPolicy` bean or a custom `O
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencies {
+<VersionedCode language="kotlin" template= {`dependencies {
     implementation(platform("io.namastack:namastack-outbox-bom:{{versionLabel}}"))
     implementation("io.namastack:namastack-outbox-api")
     // Add other Namastack modules only when you configure them directly
@@ -400,7 +400,7 @@ Namastack API types, such as defining an `OutboxRetryPolicy` bean or a custom `O
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
   <dependencies>
     <dependency>
       <groupId>io.namastack</groupId>

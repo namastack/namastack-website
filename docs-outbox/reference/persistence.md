@@ -27,7 +27,7 @@ must provide a DataSource and JDBC driver, typically through `spring-boot-starte
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencies {
+<VersionedCode language="kotlin" template= {`dependencies {
       implementation(platform("io.namastack:namastack-outbox-bom:{{versionLabel}}"))
       implementation("io.namastack:namastack-outbox-starter-jdbc")
 }`} />
@@ -35,7 +35,7 @@ must provide a DataSource and JDBC driver, typically through `spring-boot-starte
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
@@ -194,7 +194,7 @@ The MongoDB module uses Spring Data MongoDB for document-based persistence. Use 
 <Tabs>
 <TabItem value="Gradle" label="Gradle">
 
-<VersionedCode version="2.0.0" language="kotlin" template= {`dependencies {
+<VersionedCode language="kotlin" template= {`dependencies {
       implementation(platform("io.namastack:namastack-outbox-bom:{{versionLabel}}"))
       implementation("io.namastack:namastack-outbox-starter-mongodb")
 }`} />
@@ -202,7 +202,7 @@ The MongoDB module uses Spring Data MongoDB for document-based persistence. Use 
 </TabItem>
 <TabItem value="Maven" label="Maven">
 
-<VersionedCode version="2.0.0" language="xml" template= {`<dependencyManagement>
+<VersionedCode language="xml" template= {`<dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.namastack</groupId>
